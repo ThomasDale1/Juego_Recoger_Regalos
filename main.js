@@ -10,6 +10,10 @@ const spanLives = document.querySelector('#lives')
 const spanTime = document.querySelector('#time')
 const spanRecord = document.querySelector('#record')
 const pResult = document.querySelector('#result')
+const divFinal = document.querySelector('#final')
+
+const divLevel = document.querySelector('#level')
+const levelMessage = document.querySelector('#levelMessage')
 
 window.addEventListener('load', setCanvasSize)
 window.addEventListener('resize', setCanvasSize)
@@ -54,6 +58,8 @@ function gameWin(){
     localStorage.setItem('record', recordTime)
     console.log({recordTime})
     showRecord()
+
+    divFinal.style.display = 'block'
 }
 
 function showLives(){
@@ -73,6 +79,10 @@ function showTime(){
 
 function showRecord(){
     spanRecord.innerHTML = localStorage.getItem('record')
+}
+
+function hideLevelMessage(){
+    divLevel.style.opacity = '0'
 }
 
 function startGame(){
@@ -123,6 +133,9 @@ function startGame(){
 
 function nextLevel(){
     level++
+    levelMessage.innerHTML = 'Level ' + (level + 1) + '/' + maps.length
+    divLevel.style.opacity = '0.5'
+    setTimeout(hideLevelMessage, 1500)
     startGame()
 }
 
@@ -134,8 +147,20 @@ function repeatLevel(){
         level = 0
         lives = 3
         timeStart = undefined
-        console.log('Game Over');
+        levelMessage.innerHTML = 'Game Over'
+        divLevel.style.opacity = '0.5'
+        setTimeout(hideLevelMessage, 1500)
     }
+    startGame()
+}
+
+function restartGame(){
+    playerPosition.x = undefined
+    playerPosition.y = undefined
+    level = 0
+    lives = 3
+    timeStart = undefined
+    divFinal.style.display = 'none'
     startGame()
 }
 
@@ -194,7 +219,6 @@ function moveUp(){
     }else{
         playerPosition.y -= canvasSize/10.5
     }
-    console.log(playerPosition)
     startGame()
 }
 function moveLeft(){
@@ -203,7 +227,6 @@ function moveLeft(){
     }else{
         playerPosition.x -= canvasSize/10.5
     }
-    console.log(playerPosition)
     startGame()
 }
 function moveRight(){
@@ -212,7 +235,6 @@ function moveRight(){
     }else{
         playerPosition.x += canvasSize/10.5
     }
-    console.log(playerPosition)
     startGame()
 }
 function moveDown(){
@@ -221,6 +243,5 @@ function moveDown(){
     }else{
         playerPosition.y += canvasSize/10.5
     }
-    console.log(playerPosition)
     startGame()
 }

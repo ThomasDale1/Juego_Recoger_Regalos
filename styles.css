@@ -9,6 +9,7 @@ body{
     display: flex;
     align-items: center;
     justify-content: center;
+    position: relative;
     flex-wrap: wrap;
     height: 100vh;
     width: 100vw;
@@ -34,6 +35,7 @@ button{
     margin: 0;
     padding: 10px 20px;
     width: 140px;
+    cursor: pointer;
 }
 button:not(:last-child){
     margin-right: 10px;
@@ -49,6 +51,46 @@ p {
     display: block;
     margin: 0;
     width: 100%;
+}
+#level{
+    position: absolute;
+    background-color: #fff;
+    opacity: 0;
+    width: 30%;
+    min-width: 200px;
+    height: auto;
+    left: 50%;
+    top: 40%;
+    transform: translate(-50%, -50%);
+    color: black;
+    text-align: center;
+    padding: 5%;
+    box-sizing: border-box;
+    border-radius: 10px;
+    transition: opacity 1s;
+}
+#levelMessage{
+    font-size: 48px;
+    font-weight: 700;
+}
+#final{
+    border-radius: 10px;
+    position: absolute;
+    background-color: #FCBE00;
+    opacity: 0.9;
+    width: 70%;
+    height: 70%;
+    left: 50%;
+    top: 10%;
+    transform: translateX(-50%);
+    color: black;
+    text-align: center;
+    padding: 15%;
+    box-sizing: border-box;
+    display: none;
+}
+#result{
+    margin-bottom: 20px;
 }
 
 @media (max-width: 440px) {
